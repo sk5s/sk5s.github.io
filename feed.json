@@ -14,6 +14,7 @@
             "url": "https://twapp.sk5s.com/llm-cant-count-words/",
             "title": "LLM 數不準字數，所以我做了一個 CLI 把計數交給程式",
             "summary": "我最近請 AI agent 幫我寫網頁，碰到一個很小但很煩的問題：字數老是超過 SEO 建議的長度。 我在 prompt 裡寫了上限，它也答應會控制，寫完還會告訴我大概多少字。我拿去一量，常常不是那麼回事。叫它刪，它刪完又不知道刪了多少，有時刪過頭，有時還是超標。 LLM 看到的不是字，是 token。一個中文字可能是一個&hellip;",
+            "image": "https://twapp.sk5s.com/media/posts/24/cover-final.jpg",
             "author": {
                 "name": "sk5s"
             },
@@ -21,7 +22,7 @@
                    "介紹文章"
             ],
             "date_published": "2026-12-01T16:04:17+08:00",
-            "date_modified": "2026-12-01T16:05:31+08:00"
+            "date_modified": "2026-12-01T16:14:35+08:00"
         },
         {
             "id": "https://twapp.sk5s.com/caretogether-app-comparison/",

@@ -3,7 +3,7 @@
     <title>sk5s Apps 實驗室</title>
     <link href="https://twapp.sk5s.com/feed.xml" rel="self" />
     <link href="https://twapp.sk5s.com" />
-    <updated>2026-12-01T16:05:31+08:00</updated>
+    <updated>2026-12-01T16:14:35+08:00</updated>
     <author>
         <name>sk5s</name>
     </author>
@@ -16,11 +16,13 @@
         </author>
         <link href="https://twapp.sk5s.com/llm-cant-count-words/"/>
         <id>https://twapp.sk5s.com/llm-cant-count-words/</id>
+        <media:content url="https://twapp.sk5s.com/media/posts/24/cover-final.jpg" medium="image" />
             <category term="介紹文章"/>
 
         <updated>2026-12-01T16:04:17+08:00</updated>
             <summary type="html">
                 <![CDATA[
+                        <img src="https://twapp.sk5s.com/media/posts/24/cover-final.jpg" alt="cjk-wordcount 封面圖片" />
                     我最近請 AI agent 幫我寫網頁，碰到一個很小但很煩的問題：字數老是超過 SEO 建議的長度。 我在 prompt 裡寫了上限，它也答應會控制，寫完還會告訴我大概多少字。我拿去一量，常常不是那麼回事。叫它刪，它刪完又不知道刪了多少，有時刪過頭，有時還是超標。 LLM 看到的不是字，是 token。一個中文字可能是一個&hellip;
                 ]]>
             </summary>
