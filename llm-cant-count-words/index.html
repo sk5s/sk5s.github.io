@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-tw"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LLM 數不準字數？用 cjk-wordcount 讓 AI 精準算字數</title><meta name="description" content="LLM 以 token 處理文字，天生不擅長數字數。分享我為什麼選 CLI 而不是 MCP，並用 cjk-wordcount 讓 AI agent 自動檢查中英混合字數。"><meta name="generator" content="Publii Open-Source CMS for Static Site"><link rel="canonical" href="https://twapp.sk5s.com/llm-cant-count-words/"><link rel="alternate" type="application/atom+xml" href="https://twapp.sk5s.com/feed.xml" title="sk5s Apps 實驗室 - RSS"><link rel="alternate" type="application/json" href="https://twapp.sk5s.com/feed.json" title="sk5s Apps 實驗室 - JSON"><meta property="og:title" content="LLM 數不準字數，所以我做了一個 CLI 把計數交給程式"><meta property="og:site_name" content="sk5s Apps 實驗室"><meta property="og:description" content="LLM 以 token 處理文字，天生不擅長數字數。分享我為什麼選 CLI 而不是 MCP，並用 cjk-wordcount 讓 AI agent 自動檢查中英混合字數。"><meta property="og:url" content="https://twapp.sk5s.com/llm-cant-count-words/"><meta property="og:type" content="article"><meta name="twitter:card" content="summary"><meta name="twitter:site" content="@sk5sapps"><meta name="twitter:title" content="LLM 數不準字數，所以我做了一個 CLI 把計數交給程式"><meta name="twitter:description" content="LLM 以 token 處理文字，天生不擅長數字數。分享我為什麼選 CLI 而不是 MCP，並用 cjk-wordcount 讓 AI agent 自動檢查中英混合字數。"><link rel="shortcut icon" href="https://twapp.sk5s.com/media/website/favicon.png" type="image/png"><link rel="stylesheet" href="https://twapp.sk5s.com/assets/css/style.css?v&#x3D;171adac69104b7a24a720251613a173e"><script type="application/ld+json">{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Blog",
+              "@id": "https://twapp.sk5s.com/#blog",
+              "url": "https://twapp.sk5s.com/",
+              "name": "sk5s Apps 實驗室",
+              "inLanguage": "zh-tw",
+              "publisher": { "@id": "https://sk5s.com/#organization" }
+            }
+          ]
+        }</script><noscript><style>img[loading] {
+                    opacity: 1;
+                }</style></noscript><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3131591813097395" crossorigin="anonymous"></script><script async src="https://www.googletagmanager.com/gtag/js?id=G-22EW6RNLQ1"></script><script>window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-22EW6RNLQ1');</script><script>!function(){
+var d=function d(a) {
+  for(var e=arguments.length,n=new Array(e>1?e-1:0),i=1;i<e;i++)
+  n[i-1]=arguments[i];
+  d.queue.push([a].concat(n))
+};
+d.queue=[],window.dadk=window.dadk||d;
+var a=document.createElement("script");
+a.src="undefined"!=typeof URLSearchParams?"https://unpkg.com/@dcard/web-ad-tracking-sdk/build/dadk.iife.js":"https://unpkg.com/@dcard/web-ad-tracking-sdk/build/outdated-dadk.iife.js",
+document.head.appendChild(a),
+window.dadk("init", "lShx_GIM1wOGY-VP7T2cl"), window.dadk("track", "PageView")}();</script><meta name="msvalidate.01" content="BA1F7E4D33077C73E4966AE051EBFCDE"></head><body class="post-template"><script>let saveHTML = ""
+let is404 = false
+let redirect = window.location.pathname.slice(1)
+let fourofour_book_location = ''
+let fourofour_defaultLink = 'https://sk5s.com/' // redirect to default when error
+let fourofour_defaultLink_delay = 6
+document.addEventListener("DOMContentLoaded", () => {
+	if (document.querySelector("header.hero") !== null && document.querySelector("header.hero > h1").innerText === "404"){
+		console.log("404 page")
+		is404 = true
+		saveHTML = document.querySelector("body > div.container").innerHTML
+		document.querySelector("body > div.container").innerHTML = ""
+  	fourofour_book_location = 'https://twapp.sk5s.com/book.json'
+  	fetch_data_and_go(fourofour_book_location)
+	}
+  /*setTimeout(() => {
+  	if (location.pathname == "/" || location.pathname == "/index.html"){
+  		document.querySelector("body > div.container > main > nav > ul > li:nth-child(3) > button").click()
+  		document.querySelector("nav.filter").style.display = 'none'
+  	}
+  }, 300)*/
+})
+function found_redirect(){
+  document.title = "Redirecting ..."
+}
+function not_found(){
+  document.querySelector("body > div.container").innerHTML = saveHTML
+}
+function redirect_go(book){
+  if (redirect !== null && book[redirect] !== '' && book[redirect] !== undefined) {
+		found_redirect()
+    window.location.replace(book[redirect])
+  } else {
+    not_found()
+    if (fourofour_defaultLink) {
+      if (fourofour_defaultLink_delay){
+        setTimeout(() => {
+          window.location.replace(fourofour_defaultLink)
+        }, fourofour_defaultLink_delay*1000);
+      }else{
+        window.location.replace(fourofour_defaultLink)
+      }
+    }
+  }
+}
+
+async function fetch_data_and_go(path){
+  await fetch(path).then(async (res) => {
+    return await res.json()
+  }).then((book)=>{
+    redirect_go(book)
+  })
+}</script><div class="container"><header class="header" id="js-header"><a href="https://twapp.sk5s.com/" class="logo">sk5s Apps 實驗室</a><nav class="navbar js-navbar"><button class="navbar__toggle js-toggle" aria-label="Menu"><span class="navbar__toggle-box"><span class="navbar__toggle-inner">Menu</span></span></button><ul class="navbar__menu"><li><a href="https://twapp.sk5s.com/" title="網站主頁" target="_self">主頁</a></li><li><a href="https://wowcode.sk5s.com" title="sk5s 技術部落格" target="_blank" rel="noopener">開發技術</a></li><li><a href="https://twapp.sk5s.com/tags/articles-tw/" title="App 最新動態、遊戲推薦、實用教學" target="_self">介紹文章</a></li><li><a href="https://sk5s.com/products/" title="sk5s 產品列表" target="_blank" rel="noopener">精選產品</a></li><li><a href="https://sk5s.com/about/" title="sk5s 簡介" target="_blank" rel="noopener">關於我們</a></li></ul></nav></header><main class="post"><script type="application/ld+json">{
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "@id": "https://twapp.sk5s.com/llm-cant-count-words/#post",
+        "headline": "LLM 數不準字數，所以我做了一個 CLI 把計數交給程式",
+        "description": "LLM 以 token 處理文字，天生不擅長數字數。分享我為什麼選 CLI 而不是 MCP，並用 cjk-wordcount 讓 AI agent 自動檢查中英混合字數。",
+        "datePublished": "2026-12-01T16:04:17+08:00",
+        "dateModified": "2026-12-01T16:05:31+08:00",
+        "author": { "@id": "https://sk5s.com/#organization" },
+        "publisher": { "@id": "https://sk5s.com/#organization" },
+        "isPartOf": { "@id": "https://twapp.sk5s.com/#blog" },
+        "mainEntityOfPage": "https://twapp.sk5s.com/llm-cant-count-words/"
+      }</script><article class="content wrapper"><header class="hero"><p class="content__meta">Published on <time datetime="2026-12-01T16:04">12月 1, 2026</time></p><h1 class="content__title">LLM 數不準字數，所以我做了一個 CLI 把計數交給程式</h1></header><div class="content__entry"><p>我最近請 AI agent 幫我寫網頁，碰到一個很小但很煩的問題：字數老是超過 SEO 建議的長度。</p><p>我在 prompt 裡寫了上限，它也答應會控制，寫完還會告訴我大概多少字。我拿去一量，常常不是那麼回事。叫它刪，它刪完又不知道刪了多少，有時刪過頭，有時還是超標。</p><h2 id="模型為什麼數不準">模型為什麼數不準</h2><p>LLM 看到的不是字，是 token。一個中文字可能是一個 token，也可能被拆開，或跟旁邊的字併在一起，英文單字更是如此。它說「大約 1000 字」，其實是憑文字長度的感覺估的，並沒有真的數過。這是模型的特性，在 prompt 裡叫它「仔細數」多半也沒用。</p><p>既然這樣，就別讓它數。數字數是確定性的工作，一支程式幾毫秒就能算對。我要做的是讓 agent 寫完之後，去問程式。</p><h2 id="mcp-還是-cli">MCP 還是 CLI</h2><p>一開始我在想要不要做成 MCP，想了一陣子覺得不需要。MCP 適合 agent 要即時呼叫外部服務，或工具要跨多個 client 共用的情況，算字數兩個都不是。</p><p>CLI 就夠了。agent 寫完檔案，自己跑一行指令，看到「超過上限，需刪減約 300」就去改，改完再跑一次。同一個指令放進 CI 或 hook 也能用，不用另外接什麼。</p><h2 id="做成通用工具，不綁-seo">做成通用工具，不綁 SEO</h2><p>我原本只想檢查 SEO 字數，後來決定做成通用的，因為字數限制到處都有：投稿、作業、社群貼文、文件規範。所以工具只負責算，上下限用 <code>--min</code>、<code>--max</code> 傳進去，不寫死任何規則。</p><p>幾個設計上的決定：</p><p>中英文分開算。中日韓每個字元算 1，英文連續的字母算 1 個詞，<code>state-of-the-art</code>、<code>don&#39;t</code> 這種用連字號或撇號連起來的也算 1 個，合計就是兩者相加。標點和空白預設不算，要的話加 <code>--include-punct</code>。這些規則我全部寫在 README 和介紹頁上，因為「字數」的定義每個人不一樣，工具不講清楚怎麼算，吐出來的數字就沒有可信度。</p><p>吃 HTML 和 Markdown。算的是讀者看到的內容，所以 HTML 會先拿掉 head、script、style 和標籤，Markdown 會拿掉 front matter、程式碼區塊和連結網址，連結文字則保留。</p><p>超標用 exit code 說話。通過是 0，不在範圍內是 1，參數錯誤或讀不到檔案是 2。這樣 agent 分得出「字數超標」和「指令下錯了」是兩回事。訊息也寫得具體，直接告訴它要刪或補多少。</p><p>建議 <code>--min</code> 和 <code>--max</code> 一起設。只設上限的話，agent 為了過關可能刪過頭。</p><h2 id="取名字花的時間比我想的多">取名字花的時間比我想的多</h2><p>套件名不只是好不好記的問題。agent 是用 <code>npx</code> 去跑的，如果名字跟別人的套件太像，它打錯一個字就會下載到別人的東西，這比跑不起來更麻煩。</p><p>所以我先去 npm registry 查哪些名字還沒人用。<code>count-words</code>、<code>wordcount-cli</code> 都已經被註冊了。<code>wc-text</code> 雖然沒人用，但太像 Unix 的 <code>wc</code>，agent 可能直接跑系統的 <code>wc -m</code>，把我的工具繞過去。最後選了 <code>cjk-wordcount</code>，光看名字就知道在算什麼。</p><h2 id="怎麼用">怎麼用</h2><pre><code class="language-bash">npx cjk-wordcount article.md --min 800 --max 1200
+</code></pre><p>輸出像這樣：</p><pre><code>中日韓 1032 字｜英文 87 詞｜合計 1119｜字元 1310
+✅ 在範圍內（800–1200）
+</code></pre><p>超標的時候：</p><pre><code>中日韓 1380 字｜英文 120 詞｜合計 1500｜字元 1820
+❌ 超過上限 1200，需刪減約 300
+</code></pre><p>要讓 agent 自動用，在 system prompt、<code>CLAUDE.md</code> 或 <code>AGENTS.md</code> 加上這段：</p><blockquote><p>不要自行估算字數。寫完後必須執行 <code>npx cjk-wordcount@latest &lt;檔案&gt; --min 800 --max 1200</code>，以輸出的數字為準。超過上限或低於下限就依「需刪減／補充約 N」修改，重跑到通過為止。</p></blockquote><p>沒有檔案的話可以走 stdin：<code>echo &quot;文章內容&quot; | npx cjk-wordcount --format markdown</code>。另外有 <code>--json</code> 輸出，程式要解析會方便一點。</p><h2 id="已知的限制">已知的限制</h2><ul><li>預設不算 <code>&lt;title&gt;</code>、meta 和程式碼區塊。你的規則如果不一樣，可以先自己處理好內容，再用 <code>--format text</code> 傳進去。</li><li>檔案要是 UTF-8，Big5 編碼的檔案會算錯。</li><li>Windows 上用管線傳中文（<code>echo &quot;...&quot; | npx ...</code>）可能遇到編碼問題，因為 cmd 的預設碼頁不是 UTF-8。直接對檔案跑沒有這個問題。</li><li><code>snake_case</code> 會算成 2 個詞。</li><li>跨平台我還沒有完整驗證過，遇到問題請告訴我。</li></ul><h2 id="後記">後記</h2><p>這個套件是我跟 Claude 一來一往做出來的：先討論 MCP 還是 CLI，再一路談到取名、寫程式、寫測試。過程中它寫的一個測試預期值就錯了，把 4 個詞寫成 5 個，跑測試才抓出來。</p><p>連數詞數這種事，AI 都會錯，這也是我做這個工具的原因。</p><h2 id="連結">連結</h2><ul><li>GitHub：<a href="https://github.com/sk5s/cjk-wordcount">https://github.com/sk5s/cjk-wordcount</a></li><li>npm：<a href="https://www.npmjs.com/package/cjk-wordcount">https://www.npmjs.com/package/cjk-wordcount</a></li><li>介紹頁：<a href="https://sk5s.com/skills/cjk-wordcount/">https://sk5s.com/skills/cjk-wordcount/</a></li></ul><p>規則有想調整的地方，或是遇到 bug，歡迎到 GitHub 開 issue。</p></div><footer class="content__footer"><div class="content__footer__col"><ul class="content__tag"><li><a href="https://twapp.sk5s.com/tags/articles-tw/">介紹文章</a></li></ul><div class="content__share"><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftwapp.sk5s.com%2Fllm-cant-count-words%2F" class="js-share facebook" aria-label="Share with Facebook" rel="nofollow noopener noreferrer"><svg class="icon"><use xlink:href="https://twapp.sk5s.com/assets/svg/svg-map.svg#facebook"/></svg> </a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftwapp.sk5s.com%2Fllm-cant-count-words%2F&amp;via=sk5sapps&amp;text=LLM%20%E6%95%B8%E4%B8%8D%E6%BA%96%E5%AD%97%E6%95%B8%EF%BC%8C%E6%89%80%E4%BB%A5%E6%88%91%E5%81%9A%E4%BA%86%E4%B8%80%E5%80%8B%20CLI%20%E6%8A%8A%E8%A8%88%E6%95%B8%E4%BA%A4%E7%B5%A6%E7%A8%8B%E5%BC%8F" class="js-share twitter" aria-label="Share with Twitter" rel="nofollow noopener noreferrer"><svg class="icon"><use xlink:href="https://twapp.sk5s.com/assets/svg/svg-map.svg#twitter"/></svg> </a><a href="https://pinterest.com/pin/create/button/?url=https%3A%2F%2Ftwapp.sk5s.com%2Fllm-cant-count-words%2F&amp;media=undefined&amp;description=LLM%20%E6%95%B8%E4%B8%8D%E6%BA%96%E5%AD%97%E6%95%B8%EF%BC%8C%E6%89%80%E4%BB%A5%E6%88%91%E5%81%9A%E4%BA%86%E4%B8%80%E5%80%8B%20CLI%20%E6%8A%8A%E8%A8%88%E6%95%B8%E4%BA%A4%E7%B5%A6%E7%A8%8B%E5%BC%8F" class="js-share pinterest" aria-label="[MISSING TRANSLATION] Share with Pinterest" rel="nofollow noopener noreferrer"><svg class="icon"><use xlink:href="https://twapp.sk5s.com/assets/svg/svg-map.svg#pinterest"/></svg> </a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftwapp.sk5s.com%2Fllm-cant-count-words%2F" class="js-share linkedin" aria-label="Share with LinkedIn" rel="nofollow noopener noreferrer"><svg class="icon"><use xlink:href="https://twapp.sk5s.com/assets/svg/svg-map.svg#linkedin"/></svg></a></div></div><nav class="content__nav"><div class="content__nav__prev">Previous Post<h5><a href="https://twapp.sk5s.com/caretogether-app-comparison/" class="invert" rel="prev">家庭照護 App 怎麼選？有顧到 CareTogether 與 CareTogether.tw 比較</a></h5></div></nav></footer></article></main><footer class="footer"><div class="footer__copyright">&copy; 2026 sk5s · All rights reserved.</div></footer></div><script defer="defer" src="https://twapp.sk5s.com/assets/js/scripts.min.js?v&#x3D;1762f7ab131e33a4eb8fb224822de245"></script><script>window.publiiThemeMenuConfig={mobileMenuMode:'sidebar',animationSpeed:300,submenuWidth: 'auto',doubleClickTime:500,mobileMenuExpandableSubmenus:true,relatedContainerForOverlayMenuSelector:'.navbar'};</script><script>/*<![CDATA[*/var images=document.querySelectorAll("img[loading]");for(var i=0;i<images.length;i++){if(images[i].complete){images[i].classList.add("is-loaded")}else{images[i].addEventListener("load",function(){this.classList.add("is-loaded")},false)}};/*]]>*/</script><ul class="menu"><li class="menu__item"><a class="menu__link" href="/">網站主頁</a></li><li class="menu__item"><a class="menu__link" href="https://sk5s.com/about/" rel="noopener">關於我們</a></li><li class="menu__item"><a class="menu__link" href="/privacy/">隱私政策</a></li></ul></body></html>

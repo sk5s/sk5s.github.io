@@ -10,6 +10,20 @@
     },
     "items": [
         {
+            "id": "https://twapp.sk5s.com/llm-cant-count-words/",
+            "url": "https://twapp.sk5s.com/llm-cant-count-words/",
+            "title": "LLM 數不準字數，所以我做了一個 CLI 把計數交給程式",
+            "summary": "我最近請 AI agent 幫我寫網頁，碰到一個很小但很煩的問題：字數老是超過 SEO 建議的長度。 我在 prompt 裡寫了上限，它也答應會控制，寫完還會告訴我大概多少字。我拿去一量，常常不是那麼回事。叫它刪，它刪完又不知道刪了多少，有時刪過頭，有時還是超標。 LLM 看到的不是字，是 token。一個中文字可能是一個&hellip;",
+            "author": {
+                "name": "sk5s"
+            },
+            "tags": [
+                   "介紹文章"
+            ],
+            "date_published": "2026-12-01T16:04:17+08:00",
+            "date_modified": "2026-12-01T16:05:31+08:00"
+        },
+        {
             "id": "https://twapp.sk5s.com/caretogether-app-comparison/",
             "url": "https://twapp.sk5s.com/caretogether-app-comparison/",
             "title": "家庭照護 App 怎麼選？有顧到 CareTogether 與 CareTogether.tw 比較",
@@ -143,21 +157,6 @@
             ],
             "date_published": "2024-05-14T20:40:19+08:00",
             "date_modified": "2026-09-01T23:06:22+08:00"
-        },
-        {
-            "id": "https://twapp.sk5s.com/countdate-tw/",
-            "url": "https://twapp.sk5s.com/countdate-tw/",
-            "title": "Countdate 擁有乾淨界面無廣告的倒數日 App",
-            "summary": "在忙碌的生活中，我們經常會忘記一些重要的日子或事件。有時候，我們需要一個工具來提醒我們這些重要的事情。這就是今天要介紹的倒數日 App - Countdate 可以幫助你的地方。 Countdate 是一個開源的 Android、iOS 應用程式，能幫你追蹤重要的日期。你只要輸入日期，就可以看到距離該日期還剩多少天或已經過了幾天。這是一個方便的工具，可以倒計時或正數任何你關心的事件，例如特殊經驗、截止日期或紀念日等。Countdate 介面簡單，功能實用，適合任何人使用。它在 Google Play&hellip;",
-            "image": "https://twapp.sk5s.com/media/posts/11/upwork-portfolio-countdate.png",
-            "author": {
-                "name": "sk5s"
-            },
-            "tags": [
-                   "介紹文章"
-            ],
-            "date_published": "2024-01-26T21:01:32+08:00",
-            "date_modified": "2026-09-01T23:08:39+08:00"
         }
     ]
 }
