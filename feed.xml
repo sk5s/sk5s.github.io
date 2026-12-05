@@ -3,7 +3,7 @@
     <title>sk5s Apps 實驗室</title>
     <link href="https://twapp.sk5s.com/feed.xml" rel="self" />
     <link href="https://twapp.sk5s.com" />
-    <updated>2026-12-02T20:43:46+08:00</updated>
+    <updated>2026-12-05T14:45:04+08:00</updated>
     <author>
         <name>sk5s</name>
     </author>
@@ -23,7 +23,7 @@
             <summary type="html">
                 <![CDATA[
                         <img src="https://twapp.sk5s.com/media/posts/24/cover-final.jpg" alt="cjk-wordcount 封面圖片" />
-                    我最近請 AI agent 幫我寫網頁，碰到一個很小但很煩的問題：字數老是超過 SEO 建議的長度，直到 2026 年的今天依然是這樣。 我在 prompt 裡寫了上限，它也答應會控制，寫完還會告訴我大概多少字。我拿去一量，常常不是那麼回事。叫它刪，它刪完又不知道刪了多少，有時刪過頭，有時還是超標。 LLM&hellip;
+                    AI agent 蓬勃發展的年代，我當然也常常請 agent 幫忙寫網頁。但是常常會遇到一個困擾的問題：Title 或 Description 字數經常超過 SEO 建議的長度。 第一反應當然是覺得可能我用的模型不夠好，或是指令不夠清楚，所以在 prompt&hellip;
                 ]]>
             </summary>
         <content></content>
